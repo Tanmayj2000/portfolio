@@ -1,0 +1,1942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Tanmay Joshi — Data Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ── Reset & Variables ─────────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#111111;
+  --blue:#111111;
+  --blue-light:#F2F2F2;
+  --cream:#FFFFFF;
+  --white:#FFFFFF;
+  --gray:#555555;
+  --gray-light:#F5F5F5;
+  --gray-mid:#BBBBBB;
+  --text:#111111;
+  --border:#E8E8E8;
+  --font-head:'Bricolage Grotesque',sans-serif;
+  --font-body:'Figtree',sans-serif;
+  --ease:cubic-bezier(.4,0,.2,1);
+  --ease-out:cubic-bezier(0,0,.2,1);
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--font-body);background:var(--white);color:var(--text);line-height:1.6;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+img{max-width:100%}
+
+/* ── Scrollbar ─────────────────────────────────────────────────────────── */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--white)}
+::-webkit-scrollbar-thumb{background:#111111;border-radius:3px}
+
+/* ── Nav ───────────────────────────────────────────────────────────────── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:0 5%;
+  display:flex;align-items:center;justify-content:space-between;
+  height:64px;
+  background:rgba(255,255,255,0.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid transparent;
+  transition:border-color .3s var(--ease),box-shadow .3s var(--ease);
+}
+nav.scrolled{border-color:var(--border);box-shadow:0 1px 24px rgba(0,0,0,.06)}
+.nav-logo{font-family:var(--font-head);font-size:1.15rem;color:#111111;font-weight:800;letter-spacing:-.03em}
+.nav-logo span{color:#555555}
+.nav-links{display:flex;gap:2.2rem;list-style:none}
+.nav-links a{font-size:.85rem;font-weight:500;color:var(--gray);letter-spacing:.02em;transition:color .2s}
+.nav-links a:hover{color:#111111}
+.nav-cta{
+  background:#111111;color:var(--white);
+  padding:.5rem 1.2rem;border-radius:100px;
+  font-size:.82rem;font-weight:600;letter-spacing:.02em;
+  transition:background .2s,transform .2s;
+}
+.nav-cta:hover{background:#333333;transform:translateY(-1px)}
+
+/* ── Hero ──────────────────────────────────────────────────────────────── */
+#hero{
+  min-height:100vh;
+  display:flex;align-items:center;
+  padding:100px 5% 60px;
+  position:relative;
+  overflow:hidden;
+}
+.hero-dot-bg{
+  position:absolute;inset:0;
+  background-image:radial-gradient(circle,#CCCCCC 1px,transparent 1px);
+  background-size:28px 28px;
+  opacity:.35;
+  pointer-events:none;
+}
+.hero-accent-blob{
+  position:absolute;right:-8%;top:10%;
+  width:520px;height:520px;
+  background:radial-gradient(ellipse at center,rgba(0,0,0,.04) 0%,transparent 70%);
+  border-radius:50%;
+  pointer-events:none;
+}
+.hero-inner{position:relative;z-index:1;max-width:1100px;margin:0 auto;width:100%}
+.hero-eyebrow{
+  font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:#111111;margin-bottom:1.2rem;
+  display:flex;align-items:center;gap:.6rem;
+  opacity:0;animation:fadeUp .6s .1s var(--ease-out) forwards;
+}
+.hero-eyebrow::before{content:'';display:block;width:28px;height:2px;background:#111111}
+.hero-name{
+  font-family:var(--font-head);
+  font-size:clamp(3rem,7vw,6rem);
+  font-weight:800;line-height:1.02;
+  color:#111111;
+  letter-spacing:-.04em;
+  margin-bottom:.6rem;
+  opacity:0;animation:fadeUp .7s .2s var(--ease-out) forwards;
+}
+.hero-typing-wrap{
+  font-family:var(--font-head);
+  font-size:clamp(1.4rem,3vw,2.4rem);
+  font-weight:400;color:#555555;
+  margin-bottom:2rem;
+  min-height:3.2rem;
+  letter-spacing:-.02em;
+  opacity:0;animation:fadeUp .7s .35s var(--ease-out) forwards;
+}
+#typing-text{color:#111111;font-style:normal}
+.cursor{display:inline-block;width:3px;height:1em;background:#111111;margin-left:3px;vertical-align:middle;animation:blink 1s step-end infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.hero-desc{
+  font-size:1.05rem;color:var(--gray);max-width:560px;line-height:1.75;
+  margin-bottom:2.6rem;
+  opacity:0;animation:fadeUp .7s .45s var(--ease-out) forwards;
+}
+.hero-stats{
+  display:flex;gap:3rem;margin-bottom:2.8rem;
+  opacity:0;animation:fadeUp .7s .55s var(--ease-out) forwards;
+}
+.stat-item{border-left:3px solid #111111;padding-left:1rem}
+.stat-num{font-family:var(--font-head);font-size:2rem;font-weight:800;color:#111111;line-height:1}
+.stat-label{font-size:.78rem;color:var(--gray);text-transform:uppercase;letter-spacing:.06em;margin-top:.2rem}
+.hero-btns{
+  display:flex;gap:1rem;flex-wrap:wrap;
+  opacity:0;animation:fadeUp .7s .65s var(--ease-out) forwards;
+}
+.btn-primary{
+  background:#111111;color:var(--white);
+  padding:.85rem 2rem;border-radius:100px;
+  font-size:.9rem;font-weight:600;letter-spacing:.01em;
+  transition:background .2s,transform .2s,box-shadow .2s;
+  display:inline-flex;align-items:center;gap:.5rem;
+}
+.btn-primary:hover{background:#333333;transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.btn-outline{
+  border:2px solid #111111;color:#111111;
+  padding:.82rem 1.8rem;border-radius:100px;
+  font-size:.9rem;font-weight:600;letter-spacing:.01em;
+  transition:all .2s;
+  display:inline-flex;align-items:center;gap:.5rem;
+}
+.btn-outline:hover{background:#111111;color:var(--white);transform:translateY(-2px)}
+
+/* ── Section Base ──────────────────────────────────────────────────────── */
+section{padding:100px 5%}
+.section-inner{max-width:1100px;margin:0 auto}
+.section-tag{
+  font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:#111111;margin-bottom:.8rem;
+  display:flex;align-items:center;gap:.5rem;
+}
+.section-tag::before{content:'';display:block;width:20px;height:2px;background:#111111}
+.section-title{
+  font-family:var(--font-head);font-size:clamp(2rem,4vw,3rem);
+  font-weight:800;color:#111111;letter-spacing:-.03em;
+  margin-bottom:1rem;line-height:1.1;
+}
+.section-subtitle{font-size:1rem;color:var(--gray);max-width:520px;line-height:1.7;margin-bottom:3.5rem}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .65s var(--ease-out),transform .65s var(--ease-out)}
+.reveal.visible{opacity:1;transform:none}
+
+/* ── Skills ────────────────────────────────────────────────────────────── */
+#skills{background:var(--white)}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+.skill-card{
+  background:#F8F8F8;border:1px solid var(--border);border-radius:16px;
+  padding:1.6rem;
+  transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .25s;
+}
+.skill-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.09);border-color:#111111}
+.skill-card-icon{font-size:1.6rem;margin-bottom:.8rem}
+.skill-card-title{font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:#111111;margin-bottom:1rem}
+.skill-tags{display:flex;flex-wrap:wrap;gap:.45rem}
+.tag{
+  background:#EFEFEF;color:#111111;
+  font-size:.76rem;font-weight:500;
+  padding:.3rem .75rem;border-radius:100px;
+  border:1px solid #E0E0E0;
+  transition:background .2s,transform .2s,color .2s;
+}
+.tag:hover{background:#111111;color:#FFFFFF;transform:scale(1.04)}
+
+/* ── Analysis Work ─────────────────────────────────────────────────────── */
+#analysis{background:#F8F8F8}
+.analysis-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.4rem}
+.analysis-card{
+  background:var(--white);border:1px solid var(--border);border-radius:14px;
+  padding:1.6rem;display:flex;flex-direction:column;gap:.9rem;
+  transition:transform .25s var(--ease),box-shadow .25s,border-color .25s;
+}
+.analysis-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.09);border-color:#111111}
+.analysis-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.analysis-domain{
+  font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--white);background:#111111;
+  padding:.22rem .65rem;border-radius:4px;
+}
+.analysis-impact-badge{
+  font-size:.72rem;font-weight:600;
+  padding:.22rem .65rem;border-radius:100px;
+  white-space:nowrap;
+}
+.analysis-impact-badge.high{background:#111111;color:#FFFFFF}
+.analysis-impact-badge.medium{background:#F0F0F0;color:#333333;border:1px solid #DDDDDD}
+.analysis-title{font-weight:700;font-size:1rem;color:#111111;line-height:1.35;letter-spacing:-.01em}
+.analysis-body{font-size:.85rem;color:#555555;line-height:1.65}
+.analysis-impact{background:#F5F5F5;border-left:3px solid #111111;border-radius:0 8px 8px 0;padding:.8rem 1rem}
+.impact-label{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#111111;margin-bottom:.3rem}
+.impact-text{font-size:.82rem;color:#333333;line-height:1.55}
+.analysis-tools{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.2rem}
+
+
+.skill-bars{margin-top:3.5rem}
+.skill-bar-item{margin-bottom:1.4rem}
+.skill-bar-header{display:flex;justify-content:space-between;margin-bottom:.4rem}
+.skill-bar-name{font-size:.88rem;font-weight:600;color:var(--navy)}
+.skill-bar-pct{font-size:.82rem;color:var(--gray)}
+.skill-bar-track{height:7px;background:var(--gray-light);border-radius:100px;overflow:hidden}
+.skill-bar-fill{
+  height:100%;border-radius:100px;
+  background:linear-gradient(90deg,#111111,#555555);
+  width:0%;transition:width 1.2s var(--ease-out);
+}
+
+/* ── Experience ────────────────────────────────────────────────────────── */
+#experience{background:#F8F8F8}
+.exp-card{
+  background:var(--white);border:1px solid var(--border);border-radius:16px;
+  padding:2.4rem;margin-bottom:1.5rem;
+  position:relative;overflow:hidden;
+  transition:box-shadow .25s var(--ease),transform .25s var(--ease);
+}
+.exp-card:hover{box-shadow:0 20px 48px rgba(0,0,0,.1);transform:translateY(-3px)}
+.exp-card::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;
+  width:4px;background:#111111;
+  border-radius:0 2px 2px 0;
+}
+.exp-header{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem;margin-bottom:.5rem}
+.exp-title{font-family:var(--font-head);font-size:1.3rem;font-weight:800;color:#111111;letter-spacing:-.02em}
+.exp-badge{
+  background:#111111;color:#FFFFFF;
+  font-size:.75rem;font-weight:600;padding:.3rem .85rem;border-radius:100px;
+  white-space:nowrap;
+}
+.exp-company{font-size:.95rem;font-weight:600;color:#555555;margin-bottom:.2rem}
+.exp-meta{font-size:.82rem;color:var(--gray);margin-bottom:1.4rem}
+.exp-desc{font-size:.9rem;color:var(--gray);line-height:1.7;margin-bottom:1.4rem}
+.exp-pills{display:flex;flex-wrap:wrap;gap:.4rem}
+.exp-pill{
+  background:var(--gray-light);color:#333333;
+  font-size:.74rem;font-weight:500;
+  padding:.25rem .7rem;border-radius:6px;
+}
+.exp-highlights{margin-top:1.4rem;padding-top:1.4rem;border-top:1px solid var(--border)}
+.exp-highlights h4{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#111111;margin-bottom:.8rem}
+.exp-highlight-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.7rem}
+.exp-highlight-item{
+  background:#F5F5F5;border-radius:8px;padding:.65rem .9rem;
+  font-size:.81rem;color:#111111;font-weight:500;
+  display:flex;align-items:center;gap:.5rem;
+}
+.exp-highlight-item::before{content:'→';color:#111111;font-weight:700}
+
+/* ── Reports ───────────────────────────────────────────────────────────── */
+#reports{background:var(--white)}
+.reports-filter{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:2.5rem}
+.filter-btn{
+  padding:.4rem 1.1rem;border-radius:100px;border:2px solid var(--border);
+  font-size:.8rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--gray);background:transparent;cursor:pointer;
+  transition:all .2s var(--ease);
+}
+.filter-btn.active,.filter-btn:hover{background:#111111;border-color:#111111;color:var(--white)}
+.reports-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.2rem}
+.report-card{
+  background:#F8F8F8;border:1px solid var(--border);border-radius:12px;
+  padding:1.4rem;
+  transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .25s;
+  cursor:default;
+}
+.report-card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(0,0,0,.09);border-color:#111111}
+.report-card.hidden{display:none}
+.report-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.8rem}
+.report-category{
+  font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--white);background:#111111;
+  padding:.2rem .65rem;border-radius:4px;
+}
+.report-freq{font-size:.72rem;color:var(--gray);font-weight:500}
+.report-name{font-weight:700;font-size:.95rem;color:#111111;margin-bottom:.5rem;line-height:1.3}
+.report-tools{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.7rem}
+.report-tool{
+  background:#E8E8E8;color:#333333;
+  font-size:.7rem;font-weight:600;
+  padding:.18rem .55rem;border-radius:4px;
+}
+.report-audience{font-size:.76rem;color:var(--gray)}
+.report-audience strong{color:#111111}
+
+/* ── Achievements ──────────────────────────────────────────────────────── */
+#achievements{background:#111111}
+#achievements .section-tag{color:#AAAAAA}
+#achievements .section-tag::before{background:#AAAAAA}
+#achievements .section-title{color:var(--white)}
+#achievements .section-subtitle{color:rgba(255,255,255,.55)}
+.achievements-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem}
+.achievement-card{
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+  border-radius:14px;padding:1.8rem;
+  transition:background .25s,transform .25s var(--ease),box-shadow .25s;
+}
+.achievement-card:hover{background:rgba(255,255,255,.11);transform:translateY(-4px);box-shadow:0 20px 48px rgba(0,0,0,.3)}
+.achievement-icon{font-size:2rem;margin-bottom:1rem}
+.achievement-num{font-family:var(--font-head);font-size:2.4rem;font-weight:800;color:var(--white);line-height:1;margin-bottom:.3rem;letter-spacing:-.03em}
+.achievement-label{font-size:.82rem;color:rgba(255,255,255,.6);line-height:1.5}
+
+/* ── Certifications ────────────────────────────────────────────────────── */
+#certifications{background:#F8F8F8}
+.cert-card{
+  background:var(--white);border:1px solid var(--border);border-radius:14px;
+  padding:1.8rem 2rem;
+  display:flex;align-items:center;gap:1.6rem;
+  margin-bottom:1rem;
+  transition:transform .25s var(--ease),box-shadow .25s,border-color .25s;
+}
+.cert-card:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(0,0,0,.08);border-color:#111111}
+.cert-logo{
+  width:56px;height:56px;border-radius:12px;
+  background:#111111;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.6rem;flex-shrink:0;
+}
+.cert-info{flex:1}
+.cert-name{font-weight:700;color:#111111;font-size:1rem;margin-bottom:.2rem}
+.cert-issuer{font-size:.85rem;color:#555555;font-weight:500;margin-bottom:.2rem}
+.cert-badge{
+  display:inline-block;font-size:.72rem;font-weight:600;
+  padding:.2rem .65rem;border-radius:100px;
+  background:#111111;color:#FFFFFF;border:1px solid #111111;
+}
+
+/* ── Contact ───────────────────────────────────────────────────────────── */
+#contact{background:var(--white)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.contact-text .section-subtitle{margin-bottom:2rem}
+.contact-links{display:flex;flex-direction:column;gap:1rem}
+.contact-link{
+  display:flex;align-items:center;gap:1rem;
+  background:#F8F8F8;border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.2rem;
+  transition:border-color .2s,transform .2s,box-shadow .2s;
+}
+.contact-link:hover{border-color:#111111;transform:translateX(4px);box-shadow:0 8px 24px rgba(0,0,0,.07)}
+.contact-link-icon{
+  width:40px;height:40px;border-radius:8px;
+  background:#EFEFEF;display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;flex-shrink:0;
+}
+.contact-link-info strong{display:block;font-size:.85rem;font-weight:600;color:#111111}
+.contact-link-info span{font-size:.8rem;color:var(--gray)}
+.contact-visual{
+  background:#111111;
+  border-radius:20px;padding:3rem;color:var(--white);
+  position:relative;overflow:hidden;
+}
+.contact-visual::before{
+  content:'';position:absolute;right:-40px;bottom:-40px;
+  width:200px;height:200px;
+  background:rgba(255,255,255,.05);border-radius:50%;
+}
+.contact-visual::after{
+  content:'';position:absolute;right:40px;bottom:40px;
+  width:100px;height:100px;
+  background:rgba(255,255,255,.04);border-radius:50%;
+}
+.cv-big{font-family:var(--font-head);font-size:3.5rem;font-weight:800;margin-bottom:.5rem;line-height:1;letter-spacing:-.04em}
+.cv-sub{font-size:.9rem;opacity:.65;margin-bottom:2rem;line-height:1.6}
+.cv-btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--white);color:#111111;
+  padding:.75rem 1.6rem;border-radius:100px;
+  font-size:.85rem;font-weight:700;
+  transition:transform .2s,box-shadow .2s,background .2s;
+}
+.cv-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.2);background:#F0F0F0}
+
+/* ── Footer ────────────────────────────────────────────────────────────── */
+footer{
+  background:#111111;color:rgba(255,255,255,.45);
+  text-align:center;padding:1.8rem 5%;
+  font-size:.8rem;
+}
+footer strong{color:rgba(255,255,255,.8)}
+
+/* ── Analysis & Insights ───────────────────────────────────────────────── */
+#analysis{background:#F8F8F8}
+.impact-bar{
+  display:flex;align-items:center;flex-wrap:wrap;gap:0;
+  background:#111111;border-radius:14px;
+  padding:1.4rem 2rem;margin-bottom:2.8rem;
+}
+.impact-stat{display:flex;flex-direction:column;align-items:center;flex:1;min-width:130px;padding:.4rem 1rem}
+.impact-num{font-family:var(--font-head);font-size:1.8rem;font-weight:800;color:#FFFFFF;line-height:1;letter-spacing:-.03em}
+.impact-lbl{font-size:.7rem;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:.08em;margin-top:.3rem;text-align:center}
+.impact-divider{width:1px;height:40px;background:rgba(255,255,255,.15);flex-shrink:0}
+.analysis-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.2rem}
+.analysis-card{
+  background:#FFFFFF;border:1px solid var(--border);border-radius:12px;
+  padding:1.4rem;
+  transition:transform .25s var(--ease),box-shadow .25s,border-color .25s;
+}
+.analysis-card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(0,0,0,.09);border-color:#111111}
+.analysis-card.hidden{display:none}
+.ac-top{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:.75rem}
+.ac-cat{
+  font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  padding:.22rem .65rem;border-radius:4px;color:#fff;white-space:nowrap;
+}
+.ac-cat.revenue {background:#1a1a1a}
+.ac-cat.licensing{background:#333333}
+.ac-cat.marketing{background:#555555}
+.ac-cat.platform {background:#444444}
+.ac-cat.quality  {background:#222222}
+.ac-cat.sales    {background:#666666}
+.ac-impact{
+  font-size:.66rem;font-weight:600;letter-spacing:.02em;
+  padding:.22rem .65rem;border-radius:4px;white-space:nowrap;
+}
+.ac-impact.confirmed{background:#ECFDF5;color:#065F46;border:1px solid #A7F3D0}
+.ac-title{font-weight:700;font-size:.93rem;color:#111111;margin-bottom:.45rem;line-height:1.35}
+.ac-desc{font-size:.82rem;color:#555555;line-height:1.65;margin-bottom:.65rem}
+.ac-meta{font-size:.74rem;color:#888888;font-weight:500}
+
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+/* ── Responsive ────────────────────────────────────────────────────────── */
+@media(max-width:768px){
+
+  /* Nav */
+  .nav-links{
+    display:none;flex-direction:column;gap:0;list-style:none;
+    position:fixed;top:64px;left:0;right:0;
+    background:#FFFFFF;border-bottom:1px solid var(--border);
+    padding:1rem 0;z-index:99;
+    box-shadow:0 8px 32px rgba(0,0,0,.1);
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{display:block;padding:.9rem 5%;font-size:1rem;font-weight:500;color:#111111;border-bottom:1px solid var(--border)}
+  .nav-links a:last-child{border-bottom:none}
+  .hamburger{display:flex;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+  .hamburger span{display:block;width:22px;height:2px;background:#111111;border-radius:2px;transition:transform .25s,opacity .25s}
+  .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .hamburger.open span:nth-child(2){opacity:0}
+  .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .nav-cta{font-size:.75rem;padding:.45rem .9rem}
+
+  /* Sections */
+  section{padding:60px 4%}
+  .section-title{font-size:clamp(1.6rem,6vw,2.4rem)}
+  .section-subtitle{font-size:.9rem;margin-bottom:2.5rem}
+
+  /* Hero */
+  #hero{padding:90px 4% 50px}
+  .hero-name{font-size:clamp(2.6rem,11vw,3.6rem);letter-spacing:-.03em}
+  .hero-typing-wrap{font-size:clamp(1.1rem,4.5vw,1.6rem);min-height:2.6rem}
+  .hero-desc{font-size:.92rem}
+  .hero-stats{gap:1.2rem;flex-wrap:wrap}
+  .stat-item{min-width:calc(50% - .6rem)}
+  .stat-num{font-size:1.6rem}
+  .hero-btns{gap:.7rem}
+  .btn-primary,.btn-outline{padding:.75rem 1.4rem;font-size:.85rem}
+
+  /* Skill bars — override inline 2-col grid */
+  .skill-bars > div[style]{display:block !important}
+  .skill-bars .skill-bar-item{margin-bottom:1.2rem}
+
+  /* Analysis impact bar — vertical on mobile */
+  .impact-bar{
+    flex-direction:column;gap:0;
+    padding:1rem 1.2rem;
+    border-radius:12px;
+  }
+  .impact-stat{
+    flex-direction:row;justify-content:space-between;align-items:center;
+    padding:.7rem 0;min-width:unset;width:100%;
+    border-bottom:1px solid rgba(255,255,255,.1);
+  }
+  .impact-stat:last-child{border-bottom:none}
+  .impact-num{font-size:1.4rem}
+  .impact-lbl{text-align:right;font-size:.65rem;flex:1;margin-top:0;margin-left:.5rem}
+  .impact-divider{display:none}
+
+  /* Filter buttons — horizontal scroll */
+  .reports-filter{
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+    padding-bottom:.5rem;
+    gap:.5rem;
+    scrollbar-width:none;
+    margin-bottom:1.5rem;
+  }
+  .reports-filter::-webkit-scrollbar{display:none}
+  .filter-btn{
+    white-space:nowrap;flex-shrink:0;
+    font-size:.72rem;padding:.35rem .85rem;
+  }
+
+  /* Analysis & reports grids — 1 column */
+  .analysis-grid{grid-template-columns:1fr}
+  .reports-grid{grid-template-columns:1fr}
+
+  /* Analysis cards */
+  .analysis-card{padding:1.1rem}
+  .analysis-title{font-size:.88rem}
+  .ac-title{font-size:.88rem}
+
+  /* Experience */
+  .exp-card{padding:1.4rem 1.2rem}
+  .exp-header{gap:.6rem}
+  .exp-title{font-size:1.1rem}
+  .exp-badge{font-size:.68rem;padding:.25rem .7rem}
+  .exp-highlight-grid{grid-template-columns:1fr}
+  .exp-highlight-item{font-size:.78rem}
+
+  /* Skills grid — already auto-fit but tighten */
+  .skills-grid{gap:1rem}
+  .skill-card{padding:1.2rem}
+
+  /* Reports */
+  .report-card{padding:1.1rem}
+
+  /* Achievements grid */
+  .achievements-grid{grid-template-columns:1fr 1fr;gap:1rem}
+  .achievement-num{font-size:2rem}
+  .achievement-card{padding:1.3rem}
+
+  /* Certifications */
+  .cert-card{
+    padding:1.2rem 1rem;gap:1rem;
+    flex-wrap:wrap;
+  }
+  .cert-logo{width:44px;height:44px;font-size:1.3rem}
+  .cert-name{font-size:.9rem}
+
+  /* Contact */
+  .contact-grid{grid-template-columns:1fr}
+  .contact-visual{display:none}
+  .cv-big{font-size:2.6rem}
+}
+
+@media(max-width:420px){
+  .achievements-grid{grid-template-columns:1fr}
+  .hero-stats{gap:1rem}
+  .stat-item{min-width:calc(50% - .5rem)}
+  nav{padding:0 4%}
+}
+
+@media(min-width:769px){
+  .hamburger{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ─────────────────────────────────────────────────────────────────── -->
+<nav id="navbar">
+      <div class="nav-logo">Tanmay<span>.</span></div>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#analysis">Analysis</a></li>
+    <li><a href="#reports">Reports</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:1rem">
+    <a href="mailto:tanmayjoshi14@gmail.com" class="nav-cta">Hire Me</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ── HERO ─────────────────────────────────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-dot-bg"></div>
+  <div class="hero-accent-blob"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Data Analyst — Pune, India</div>
+    <h1 class="hero-name">Tanmay Vinod<br>Joshi</h1>
+    <div class="hero-typing-wrap">
+      Specialist in <span id="typing-text"></span><span class="cursor"></span>
+    </div>
+    <p class="hero-desc">
+      2+ years building automated data pipelines, BI dashboards, and actionable insights 
+      at a US-based Healthcare IT company. I turn raw data into decisions that move businesses forward.
+    </p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">19+</div>
+        <div class="stat-label">Dashboards Built</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">5</div>
+        <div class="stat-label">ETL Pipelines</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">$1M+</div>
+        <div class="stat-label">Revenue Supported</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">30</div>
+        <div class="stat-label">Analysts Tracked</div>
+      </div>
+    </div>
+    <div class="hero-btns">
+      <a href="#reports" class="btn-primary">View My Work →</a>
+      <a href="#contact" class="btn-outline">Get In Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── SKILLS ────────────────────────────────────────────────────────────────── -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag">Technical Arsenal</div>
+      <h2 class="section-title">Skills & Tools</h2>
+      <p class="section-subtitle">A full-stack analytics skill set — from raw data extraction to C-suite ready dashboards.</p>
+    </div>
+    <div class="skills-grid reveal">
+      <div class="skill-card">
+        <div class="skill-card-icon">📊</div>
+        <div class="skill-card-title">BI & Reporting</div>
+        <div class="skill-tags">
+          <span class="tag">Microsoft Power BI</span>
+          <span class="tag">Looker Studio</span>
+          <span class="tag">DAX</span>
+          <span class="tag">Power Query (M)</span>
+          <span class="tag">Real-time Dashboards</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-icon">⚙️</div>
+        <div class="skill-card-title">Data Engineering</div>
+        <div class="skill-tags">
+          <span class="tag">Databricks</span>
+          <span class="tag">PySpark</span>
+          <span class="tag">ETL Pipeline Design</span>
+          <span class="tag">Amazon S3</span>
+          <span class="tag">Python (boto3)</span>
+          <span class="tag">Reporting Automation</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-icon">🗄️</div>
+        <div class="skill-card-title">Languages & Databases</div>
+        <div class="skill-tags">
+          <span class="tag">SQL</span>
+          <span class="tag">Python</span>
+          <span class="tag">MySQL</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-icon">📈</div>
+        <div class="skill-card-title">Analytics Tools</div>
+        <div class="skill-tags">
+          <span class="tag">Google Analytics 4</span>
+          <span class="tag">Google Search Console</span>
+          <span class="tag">Google Ads</span>
+          <span class="tag">GTmetrix</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-icon">🧠</div>
+        <div class="skill-card-title">Core Competencies</div>
+        <div class="skill-tags">
+          <span class="tag">Data Cleaning & Wrangling</span>
+          <span class="tag">EDA</span>
+          <span class="tag">Statistical Analysis</span>
+          <span class="tag">Anomaly Detection</span>
+          <span class="tag">Data Reconciliation</span>
+          <span class="tag">Data Governance</span>
+          <span class="tag">Root Cause Analysis</span>
+          <span class="tag">Financial Reporting</span>
+          <span class="tag">Geographic Analysis</span>
+          <span class="tag">SEO Analytics</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-icon">🤝</div>
+        <div class="skill-card-title">Platforms & CRM</div>
+        <div class="skill-tags">
+          <span class="tag">Microsoft Excel</span>
+          <span class="tag">Google Sheets</span>
+          <span class="tag">Zoho CRM</span>
+          <span class="tag">WordPress</span>
+          <span class="tag">OneDrive</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skill Bars -->
+    <div class="skill-bars reveal" style="margin-top:3rem">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem 3rem">
+        <div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-header"><span class="skill-bar-name">Power BI</span><span class="skill-bar-pct">92%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="92"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-header"><span class="skill-bar-name">SQL / MySQL</span><span class="skill-bar-pct">88%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="88"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-header"><span class="skill-bar-name">Databricks / PySpark</span><span class="skill-bar-pct">82%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="82"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-header"><span class="skill-bar-name">Looker Studio</span><span class="skill-bar-pct">90%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="90"></div></div>
+          </div>
+        </div>
+        <div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-header"><span class="skill-bar-name">Microsoft Excel</span><span class="skill-bar-pct">88%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="88"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-header"><span class="skill-bar-name">Python</span><span class="skill-bar-pct">75%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="75"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-header"><span class="skill-bar-name">Data Analysis & EDA</span><span class="skill-bar-pct">90%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="90"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-header"><span class="skill-bar-name">ETL Pipeline Design</span><span class="skill-bar-pct">80%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" data-width="80"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EXPERIENCE ─────────────────────────────────────────────────────────────── -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag">Career</div>
+      <h2 class="section-title">Work Experience</h2>
+      <p class="section-subtitle">Building data systems and delivering insights at scale in the US Healthcare IT space.</p>
+    </div>
+    <div class="exp-card reveal">
+      <div class="exp-header">
+        <div class="exp-title">Data Analyst</div>
+        <div class="exp-badge">Apr 2024 — Present</div>
+      </div>
+      <div class="exp-company">Medtigo — Medtigo India Pvt. Ltd.</div>
+      <div class="exp-meta">Pune, Maharashtra · Full-time · US Healthcare Technology</div>
+      <div class="exp-desc">
+        Medtigo is a US-headquartered Healthcare IT company offering medical licensing services, accredited certification courses (ACLS, BLS, PALS), and clinician staffing to US hospitals. As the core data analyst, I own the complete analytics function — from engineering automated ETL pipelines to delivering 19+ dashboards consumed by the CEO, MD, and departmental heads on daily and weekly cadences.
+      </div>
+      <div class="exp-pills">
+        <span class="exp-pill">Power BI</span><span class="exp-pill">Databricks</span><span class="exp-pill">PySpark</span>
+        <span class="exp-pill">MySQL</span><span class="exp-pill">Amazon S3</span><span class="exp-pill">Python</span>
+        <span class="exp-pill">Looker Studio</span><span class="exp-pill">Google Analytics 4</span><span class="exp-pill">Zoho CRM</span>
+      </div>
+      <div class="exp-highlights">
+        <h4>Key Contributions</h4>
+        <div class="exp-highlight-grid">
+          <div class="exp-highlight-item">5 Automated ETL Pipelines Built</div>
+          <div class="exp-highlight-item">19+ Dashboards Owned End-to-End</div>
+          <div class="exp-highlight-item">30-Member Analyst Team Tracked</div>
+          <div class="exp-highlight-item">250–300 Licensing Jobs/Month Monitored</div>
+          <div class="exp-highlight-item">$1M+ USD Revenue Operation Supported</div>
+          <div class="exp-highlight-item">$10K/Month Google Ads Analysed</div>
+          <div class="exp-highlight-item">Critical Production DB Bug Identified</div>
+          <div class="exp-highlight-item">Databricks Migration Completed</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Domains -->
+    <div class="reveal" style="margin-top:2.5rem">
+      <h3 style="font-family:var(--font-head);color:var(--navy);font-size:1.3rem;margin-bottom:1.2rem">Domains I've Worked Across</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem">
+        <div class="skill-card" style="padding:1.1rem 1.2rem">
+          <div style="font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--navy);margin-bottom:.3rem">ETL & Automation</div>
+          <div style="font-size:.8rem;color:var(--gray)">Pipeline design, Databricks migration, S3 integration</div>
+        </div>
+        <div class="skill-card" style="padding:1.1rem 1.2rem">
+          <div style="font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--navy);margin-bottom:.3rem">Revenue Analytics</div>
+          <div style="font-size:.8rem;color:var(--gray)">P&L reporting, trend analysis, financial forecasting</div>
+        </div>
+        <div class="skill-card" style="padding:1.1rem 1.2rem">
+          <div style="font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--navy);margin-bottom:.3rem">Licensing Operations</div>
+          <div style="font-size:.8rem;color:var(--gray)">SLA tracking, jobs-at-risk, team performance</div>
+        </div>
+        <div class="skill-card" style="padding:1.1rem 1.2rem">
+          <div style="font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--navy);margin-bottom:.3rem">E-commerce Analytics</div>
+          <div style="font-size:.8rem;color:var(--gray)">Cart analysis, sales trends, recovery rate</div>
+        </div>
+        <div class="skill-card" style="padding:1.1rem 1.2rem">
+          <div style="font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--navy);margin-bottom:.3rem">SEO & Traffic</div>
+          <div style="font-size:.8rem;color:var(--gray)">Organic analytics, keyword analysis, content insights</div>
+        </div>
+        <div class="skill-card" style="padding:1.1rem 1.2rem">
+          <div style="font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--navy);margin-bottom:.3rem">Workforce Analytics</div>
+          <div style="font-size:.8rem;color:var(--gray)">Capacity planning, sales agent performance</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ANALYSIS WORK ──────────────────────────────────────────────────────────── -->
+<section id="analysis">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag">Analysis Work</div>
+      <h2 class="section-title">Key Analyses & Business Impact</h2>
+      <p class="section-subtitle">Real analytical work delivered — what was analysed, what was found, and what changed in the business because of it.</p>
+    </div>
+    <div class="analysis-grid reveal">
+
+      <div class="analysis-card">
+        <div class="analysis-top">
+          <span class="analysis-domain">Revenue</span>
+          <span class="analysis-impact-badge high">🚀 High Impact</span>
+        </div>
+        <div class="analysis-title">Course Revenue Analysis → New Google Ads Campaign</div>
+        <div class="analysis-body">Prepared detailed course revenue and P&L analysis for the CEO and Director — breaking down revenue by category, UTM source, weekday-wise trends, and period comparisons.</div>
+        <div class="analysis-impact">
+          <div class="impact-label">Business Impact</div>
+          <div class="impact-text">CEO and Director launched a new Google Ads campaign directly based on the findings, driving incremental course sales for the organisation.</div>
+        </div>
+        <div class="analysis-tools"><span class="report-tool">Power BI</span><span class="report-tool">SQL</span><span class="report-tool">Databricks</span></div>
+      </div>
+
+      <div class="analysis-card">
+        <div class="analysis-top">
+          <span class="analysis-domain">Strategy</span>
+          <span class="analysis-impact-badge high">🚀 High Impact</span>
+        </div>
+        <div class="analysis-title">2025 Revenue Roadmap — $1M USD Target</div>
+        <div class="analysis-body">Built a data-backed revenue strategy for the MD outlining a clear path to achieving the $1M USD invoiced licensing and course revenue target, with milestone projections broken down by week and month.</div>
+        <div class="analysis-impact">
+          <div class="impact-label">Business Impact</div>
+          <div class="impact-text">Became the foundation for the MD's 2025 planning decisions and operational goal-setting across licensing and course verticals.</div>
+        </div>
+        <div class="analysis-tools"><span class="report-tool">Power BI</span><span class="report-tool">Excel</span></div>
+      </div>
+
+      <div class="analysis-card">
+        <div class="analysis-top">
+          <span class="analysis-domain">Data Quality</span>
+          <span class="analysis-impact-badge high">🚀 High Impact</span>
+        </div>
+        <div class="analysis-title">Critical Production Database Bug — Timezone & Duplicate Records</div>
+        <div class="analysis-body">While analysing leads data, identified a critical timezone inconsistency and duplicate-record bug in the company's main admin panel — records appeared twice due to timezone mismatch, inflating leads counts and purchase counts.</div>
+        <div class="analysis-impact">
+          <div class="impact-label">Business Impact</div>
+          <div class="impact-text">Reported to the development team. Fix corrected downstream calculation errors across all reports organisation-wide — every metric based on leads or purchases became accurate.</div>
+        </div>
+        <div class="analysis-tools"><span class="report-tool">SQL</span><span class="report-tool">MySQL</span><span class="report-tool">Root Cause Analysis</span></div>
+      </div>
+
+      <div class="analysis-card">
+        <div class="analysis-top">
+          <span class="analysis-domain">Google Ads</span>
+          <span class="analysis-impact-badge high">🚀 High Impact</span>
+        </div>
+        <div class="analysis-title">Google Ads Data Reconciliation — CEO Dataset vs Live MySQL</div>
+        <div class="analysis-body">CEO had Google Ads leads and conversion data and asked to verify its accuracy. Pulled fresh data from MySQL database, analysed it, compared it against the CEO's dataset, and identified discrepancies — delivering corrected figures with full breakdown.</div>
+        <div class="analysis-impact">
+          <div class="impact-label">Business Impact</div>
+          <div class="impact-text">CEO used corrected leads, conversions, and cost-per-client data to make accurate ~$10K USD/month Google Ads budget decisions.</div>
+        </div>
+        <div class="analysis-tools"><span class="report-tool">MySQL</span><span class="report-tool">Data Reconciliation</span><span class="report-tool">Excel</span></div>
+      </div>
+
+      <div class="analysis-card">
+        <div class="analysis-top">
+          <span class="analysis-domain">Anomaly Detection</span>
+          <span class="analysis-impact-badge medium">⚡ Notable Find</span>
+        </div>
+        <div class="analysis-title">Jobs Assigned Before Analyst Joining Date</div>
+        <div class="analysis-body">During a routine data audit, identified licensing jobs that had been incorrectly assigned to analysts before their official joining dates — a data integrity issue invisible to the operations team.</div>
+        <div class="analysis-impact">
+          <div class="impact-label">Business Impact</div>
+          <div class="impact-text">Reported and shared full analysis with management. Enabled corrective action and highlighted the need for assignment validation logic in the admin panel.</div>
+        </div>
+        <div class="analysis-tools"><span class="report-tool">SQL</span><span class="report-tool">Anomaly Detection</span><span class="report-tool">Databricks</span></div>
+      </div>
+
+      <div class="analysis-card">
+        <div class="analysis-top">
+          <span class="analysis-domain">Licensing Ops</span>
+          <span class="analysis-impact-badge medium">⚡ Notable Find</span>
+        </div>
+        <div class="analysis-title">Analyst Capacity & Workload Analysis</div>
+        <div class="analysis-body">Analysed the current job-handling capacity of each analyst — examining how many active jobs they were managing, their grant rates, and time-splits — to assess whether the team could absorb additional licensing volume.</div>
+        <div class="analysis-impact">
+          <div class="impact-label">Business Impact</div>
+          <div class="impact-text">Provided management with data-driven clarity on team capacity, directly informing hiring and job assignment decisions for the 30-member analyst team.</div>
+        </div>
+        <div class="analysis-tools"><span class="report-tool">Databricks</span><span class="report-tool">Power BI</span><span class="report-tool">SQL</span></div>
+      </div>
+
+      <div class="analysis-card">
+        <div class="analysis-top">
+          <span class="analysis-domain">E-commerce</span>
+          <span class="analysis-impact-badge medium">⚡ Notable Find</span>
+        </div>
+        <div class="analysis-title">Medtigo Store — Full Year Sales, Cart & Recovery Analysis</div>
+        <div class="analysis-body">Analysed Medtigo Store e-commerce performance for the entire year — total sales by month, abandoned cart value, recovered cart value, and recovery rate — using SQL extraction and Databricks for multi-file mapping and aggregation.</div>
+        <div class="analysis-impact">
+          <div class="impact-label">Business Impact</div>
+          <div class="impact-text">Gave the business its first comprehensive e-commerce health picture — identifying months with highest cart abandonment and recovery opportunities for targeted intervention.</div>
+        </div>
+        <div class="analysis-tools"><span class="report-tool">SQL</span><span class="report-tool">Databricks</span><span class="report-tool">Python</span></div>
+      </div>
+
+      <div class="analysis-card">
+        <div class="analysis-top">
+          <span class="analysis-domain">Geographic</span>
+          <span class="analysis-impact-badge medium">⚡ Notable Find</span>
+        </div>
+        <div class="analysis-title">Geographic Segmentation — Top 10 US States & Cities</div>
+        <div class="analysis-body">Analysed Google Ads leads by geography — breaking down lead volume and quality by country, top 10 US states, and top 10 US cities. Also segmented USA-only email registration data for targeted outreach.</div>
+        <div class="analysis-impact">
+          <div class="impact-label">Business Impact</div>
+          <div class="impact-text">Digital marketing manager used geographic breakdown to reallocate Google Ads budget towards highest-performing US states and cities, improving cost-per-lead efficiency.</div>
+        </div>
+        <div class="analysis-tools"><span class="report-tool">SQL</span><span class="report-tool">Google Ads</span><span class="report-tool">Excel</span></div>
+      </div>
+
+      <div class="analysis-card">
+        <div class="analysis-top">
+          <span class="analysis-domain">SEO & Content</span>
+          <span class="analysis-impact-badge medium">⚡ Notable Find</span>
+        </div>
+        <div class="analysis-title">AI Plagiarism Score Analysis for SEO Team</div>
+        <div class="analysis-body">Analysed AI-generated plagiarism and content quality scores across multiple tools — built visual Looker Studio dashboards comparing scores by tool and content type, helping the SEO team objectively evaluate which tool to standardise on.</div>
+        <div class="analysis-impact">
+          <div class="impact-label">Business Impact</div>
+          <div class="impact-text">SEO team used the data to make a standardised tool decision for content quality evaluation — removing guesswork from the content production process.</div>
+        </div>
+        <div class="analysis-tools"><span class="report-tool">Looker Studio</span><span class="report-tool">Excel</span><span class="report-tool">SEO Analytics</span></div>
+      </div>
+
+      <div class="analysis-card">
+        <div class="analysis-top">
+          <span class="analysis-domain">Sales Analytics</span>
+          <span class="analysis-impact-badge medium">⚡ Notable Find</span>
+        </div>
+        <div class="analysis-title">Sales Agent Lead Conversion Analysis</div>
+        <div class="analysis-body">Analysed which sales agents received leads in the admin panel and which ones successfully converted them — breaking down conversion rates by agent, lead source, and time period.</div>
+        <div class="analysis-impact">
+          <div class="impact-label">Business Impact</div>
+          <div class="impact-text">Gave management visibility into individual sales agent performance for the first time — enabling performance management and lead assignment optimisation.</div>
+        </div>
+        <div class="analysis-tools"><span class="report-tool">SQL</span><span class="report-tool">MySQL</span><span class="report-tool">Excel</span></div>
+      </div>
+
+      <div class="analysis-card">
+        <div class="analysis-top">
+          <span class="analysis-domain">Revenue</span>
+          <span class="analysis-impact-badge medium">⚡ Notable Find</span>
+        </div>
+        <div class="analysis-title">Weekend Leads Pattern Analysis — Full Year 2024</div>
+        <div class="analysis-body">Prepared complete leads data for every weekend across the full 2024 year — analysed patterns in lead volume, quality, and conversion specifically for weekend days to understand if campaign behaviour differed from weekdays.</div>
+        <div class="analysis-impact">
+          <div class="impact-label">Business Impact</div>
+          <div class="impact-text">MD used the weekend-specific patterns to make targeted changes to the Google Ads campaign strategy for weekends — improving lead efficiency during off-peak periods.</div>
+        </div>
+        <div class="analysis-tools"><span class="report-tool">SQL</span><span class="report-tool">Excel</span><span class="report-tool">Trend Analysis</span></div>
+      </div>
+
+      <div class="analysis-card">
+        <div class="analysis-top">
+          <span class="analysis-domain">Platform</span>
+          <span class="analysis-impact-badge medium">⚡ Notable Find</span>
+        </div>
+        <div class="analysis-title">Landing Page Data Pack for UI/UX Redesign</div>
+        <div class="analysis-body">Fetched and analysed 8 key platform metrics for the UI/UX team building the company's new landing page: website sessions, active app users, simulations completed, CME credits awarded, eSign signatures, vault credentials stored, app downloads, and course completions.</div>
+        <div class="analysis-impact">
+          <div class="impact-label">Business Impact</div>
+          <div class="impact-text">Provided the UI/UX team with real data to display on the new homepage — making the redesigned landing page credible, data-driven, and conversion-focused.</div>
+        </div>
+        <div class="analysis-tools"><span class="report-tool">SQL</span><span class="report-tool">Databricks</span><span class="report-tool">MySQL</span></div>
+      </div>
+
+      <div class="analysis-card">
+        <div class="analysis-top">
+          <span class="analysis-domain">User Analytics</span>
+          <span class="analysis-impact-badge medium">⚡ Notable Find</span>
+        </div>
+        <div class="analysis-title">User Registration EDA — High-Value Segment Identification</div>
+        <div class="analysis-body">Performed exploratory data analysis on platform user registration data — analysing registration patterns, demographics, profession types, and engagement signals to identify which user segments were most likely to generate revenue.</div>
+        <div class="analysis-impact">
+          <div class="impact-label">Business Impact</div>
+          <div class="impact-text">Business used segment findings to decide which user types to prioritise targeting in future marketing — positively impacting revenue strategy for both courses and licensing.</div>
+        </div>
+        <div class="analysis-tools"><span class="report-tool">SQL</span><span class="report-tool">EDA</span><span class="report-tool">Power BI</span></div>
+      </div>
+
+      <div class="analysis-card">
+        <div class="analysis-top">
+          <span class="analysis-domain">Revenue Dip</span>
+          <span class="analysis-impact-badge medium">⚡ Notable Find</span>
+        </div>
+        <div class="analysis-title">Root Cause Analysis — January Course Revenue Dip</div>
+        <div class="analysis-body">Investigated a sudden dip in course revenue on 22nd and 23rd January — broke down revenue by category, UTM source, campaign, and day to isolate the exact cause of the drop and rule out data issues.</div>
+        <div class="analysis-impact">
+          <div class="impact-label">Business Impact</div>
+          <div class="impact-text">Delivered root cause findings and week-level P&L breakdown to CEO with corrective recommendations, enabling a fast informed response to the revenue anomaly.</div>
+        </div>
+        <div class="analysis-tools"><span class="report-tool">SQL</span><span class="report-tool">Root Cause Analysis</span><span class="report-tool">Power BI</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── ANALYSIS & INSIGHTS ─────────────────────────────────────────────────────── -->
+<section id="analysis">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag">Analytical Work</div>
+      <h2 class="section-title">Analysis & Insights</h2>
+      <p class="section-subtitle">82+ analyses and insights delivered to CEO, MD, and stakeholders — spanning revenue, licensing, marketing, platform, and data quality domains.</p>
+    </div>
+
+    <!-- Impact Summary Bar -->
+    <div class="impact-bar reveal">
+      <div class="impact-stat"><span class="impact-num">82+</span><span class="impact-lbl">Analyses Delivered</span></div>
+      <div class="impact-divider"></div>
+      <div class="impact-stat"><span class="impact-num">6</span><span class="impact-lbl">Business Domains</span></div>
+      <div class="impact-divider"></div>
+      <div class="impact-stat"><span class="impact-num">7+</span><span class="impact-lbl">Confirmed Business Impacts</span></div>
+      <div class="impact-divider"></div>
+      <div class="impact-stat"><span class="impact-num">C-Suite</span><span class="impact-lbl">Primary Audience</span></div>
+    </div>
+
+    <!-- Filter -->
+    <div class="reports-filter reveal" style="margin-bottom:2rem">
+      <button class="filter-btn active" data-afilter="all">All (82+)</button>
+      <button class="filter-btn" data-afilter="revenue">Revenue & Financial</button>
+      <button class="filter-btn" data-afilter="licensing">Licensing & Operations</button>
+      <button class="filter-btn" data-afilter="marketing">Google Ads & Marketing</button>
+      <button class="filter-btn" data-afilter="platform">Platform & Traffic</button>
+      <button class="filter-btn" data-afilter="quality">Data Quality</button>
+      <button class="filter-btn" data-afilter="sales">Sales & Workforce</button>
+    </div>
+
+    <div class="analysis-grid reveal" id="analysis-grid">
+
+      <!-- ── REVENUE & FINANCIAL ── -->
+      <div class="analysis-card" data-acat="revenue">
+        <div class="ac-top"><span class="ac-cat revenue">Revenue</span><span class="ac-impact confirmed">🚀 New Ad Campaign Launched</span></div>
+        <div class="ac-title">Course Revenue Deep-Dive Analysis</div>
+        <div class="ac-desc">Detailed course revenue analysis delivered to CEO and Director covering revenue trends, category breakdown, and growth patterns.</div>
+        <div class="ac-meta">Audience: CEO, Director</div>
+      </div>
+
+      <div class="analysis-card" data-acat="revenue">
+        <div class="ac-top"><span class="ac-cat revenue">Revenue</span></div>
+        <div class="ac-title">Weekday-wise Course Revenue — Past 3 Months</div>
+        <div class="ac-desc">Analysed total course revenue and average revenue per day broken down by day of the week for past 3 months. Visualised in Looker Studio and shared with MD.</div>
+        <div class="ac-meta">Audience: MD · Tool: Looker Studio</div>
+      </div>
+
+      <div class="analysis-card" data-acat="revenue">
+        <div class="ac-top"><span class="ac-cat revenue">Revenue</span></div>
+        <div class="ac-title">July vs August Revenue Trend Change</div>
+        <div class="ac-desc">Comparative analysis of course revenue trend between July and August — identifying the shift in revenue pattern, volume, and daily averages.</div>
+        <div class="ac-meta">Audience: CEO, MD</div>
+      </div>
+
+      <div class="analysis-card" data-acat="revenue">
+        <div class="ac-top"><span class="ac-cat revenue">Revenue</span></div>
+        <div class="ac-title">Weekday-wise Revenue Trend — Aug & Sep (Power BI)</div>
+        <div class="ac-desc">Day-of-week course revenue trend analysis for August and September built on Power BI, identifying high and low performing weekdays.</div>
+        <div class="ac-meta">Audience: MD · Tool: Power BI</div>
+      </div>
+
+      <div class="analysis-card" data-acat="revenue">
+        <div class="ac-top"><span class="ac-cat revenue">Revenue</span></div>
+        <div class="ac-title">2025 Week 3 — Course Revenue P&L</div>
+        <div class="ac-desc">Week-level profit and loss analysis for Week 3 of 2025, breaking down revenue, ad spend, and net profit with insights shared directly to CEO.</div>
+        <div class="ac-meta">Audience: CEO</div>
+      </div>
+
+      <div class="analysis-card" data-acat="revenue">
+        <div class="ac-top"><span class="ac-cat revenue">Revenue</span></div>
+        <div class="ac-title">Revenue Dip Root Cause Analysis — Jan 22 & 23</div>
+        <div class="ac-desc">Investigated and identified root cause of the course revenue dip on 22nd and 23rd January. Delivered findings and corrective recommendations to CEO.</div>
+        <div class="ac-meta">Audience: CEO · Type: Root Cause Analysis</div>
+      </div>
+
+      <div class="analysis-card" data-acat="revenue">
+        <div class="ac-top"><span class="ac-cat revenue">Revenue</span><span class="ac-impact confirmed">💡 MD Strategy Decision Made</span></div>
+        <div class="ac-title">2025 Revenue Roadmap to $1M USD Target</div>
+        <div class="ac-desc">Comprehensive data-backed revenue strategy and plan shared with MD — outlining milestone projections by week and month to reach $1M USD invoiced revenue target across licensing and courses.</div>
+        <div class="ac-meta">Audience: MD · Impact: Strategic planning</div>
+      </div>
+
+      <div class="analysis-card" data-acat="revenue">
+        <div class="ac-top"><span class="ac-cat revenue">Revenue</span></div>
+        <div class="ac-title">February Licensing Revenue & Jobs Analysis</div>
+        <div class="ac-desc">Complete analysis of February licensing revenue and job metrics — invoiced, booked, job counts, and trend comparison shared with CEO.</div>
+        <div class="ac-meta">Audience: CEO</div>
+      </div>
+
+      <div class="analysis-card" data-acat="revenue">
+        <div class="ac-top"><span class="ac-cat revenue">Revenue</span></div>
+        <div class="ac-title">Licensing Invoiced Data Analysis</div>
+        <div class="ac-desc">Analysis of licensing invoiced amounts, booked amounts, and client distribution — shared with MD for financial planning and performance review.</div>
+        <div class="ac-meta">Audience: MD</div>
+      </div>
+
+      <div class="analysis-card" data-acat="revenue">
+        <div class="ac-top"><span class="ac-cat revenue">Revenue</span></div>
+        <div class="ac-title">Licensing Revenue by Source</div>
+        <div class="ac-desc">Multi-dimensional revenue analysis of licensing jobs by various sources — helping leadership identify which channels generate the most revenue.</div>
+        <div class="ac-meta">Audience: CEO, MD</div>
+      </div>
+
+      <div class="analysis-card" data-acat="revenue">
+        <div class="ac-top"><span class="ac-cat revenue">Revenue</span></div>
+        <div class="ac-title">Licensing Jobs Revenue Analysis</div>
+        <div class="ac-desc">Revenue analysis broken down by licensing job type, status, and analyst — providing financial clarity on the licensing operation's output.</div>
+        <div class="ac-meta">Audience: CEO, Director</div>
+      </div>
+
+      <div class="analysis-card" data-acat="revenue">
+        <div class="ac-top"><span class="ac-cat revenue">Revenue</span></div>
+        <div class="ac-title">Leads × Licensing Revenue × Traffic Cross Analysis</div>
+        <div class="ac-desc">A complete cross-domain Power BI report connecting leads generated, licensing revenue earned, and website traffic — giving CEO a unified view of the funnel.</div>
+        <div class="ac-meta">Audience: CEO · Tool: Power BI</div>
+      </div>
+
+      <div class="analysis-card" data-acat="revenue">
+        <div class="ac-top"><span class="ac-cat revenue">Revenue</span></div>
+        <div class="ac-title">Average Revenue Per Email Analysis</div>
+        <div class="ac-desc">Analysed and calculated average revenue the organisation earns per email contact — used to benchmark email marketing effectiveness.</div>
+        <div class="ac-meta">Audience: MD</div>
+      </div>
+
+      <div class="analysis-card" data-acat="revenue">
+        <div class="ac-top"><span class="ac-cat revenue">Revenue</span></div>
+        <div class="ac-title">Average Applications & Collection by Profession</div>
+        <div class="ac-desc">Analysis of average number of applications, average licensing jobs per application, and average revenue collected — segmented by profession.</div>
+        <div class="ac-meta">Audience: MD, Director</div>
+      </div>
+
+      <div class="analysis-card" data-acat="revenue">
+        <div class="ac-top"><span class="ac-cat revenue">Revenue</span></div>
+        <div class="ac-title">Course Revenue by Week — 2024 & 2025</div>
+        <div class="ac-desc">Week-number-based course revenue analysis across 2024 and full 2025, built using Databricks — enabling year-on-year week-level comparison.</div>
+        <div class="ac-meta">Audience: CEO · Tool: Databricks</div>
+      </div>
+
+      <div class="analysis-card" data-acat="revenue">
+        <div class="ac-top"><span class="ac-cat revenue">Revenue</span></div>
+        <div class="ac-title">Medtigo Store — Annual E-commerce Analysis 2025</div>
+        <div class="ac-desc">Total sales, abandoned cart value, recovered cart value, and recovery rate by month for the entire 2025 year — fetched via SQL and processed with Databricks multi-file mapping.</div>
+        <div class="ac-meta">Audience: Management · Tool: SQL, Databricks</div>
+      </div>
+
+      <div class="analysis-card" data-acat="revenue">
+        <div class="ac-top"><span class="ac-cat revenue">Revenue</span></div>
+        <div class="ac-title">Abandoned Cart & Recovered Cart Amount</div>
+        <div class="ac-desc">Extracted and delivered abandoned cart and recovered cart revenue figures for the Medtigo store to the digital marketing manager for campaign planning.</div>
+        <div class="ac-meta">Audience: Digital Marketing Manager</div>
+      </div>
+
+      <div class="analysis-card" data-acat="revenue">
+        <div class="ac-top"><span class="ac-cat revenue">Revenue</span></div>
+        <div class="ac-title">Traffic vs Revenue — 2024 Full Year</div>
+        <div class="ac-desc">Analysis comparing website traffic across 2024 against the revenue generated — surfacing conversion efficiency insights for leadership.</div>
+        <div class="ac-meta">Audience: CEO, MD</div>
+      </div>
+
+      <!-- ── LICENSING & OPERATIONS ── -->
+      <div class="analysis-card" data-acat="licensing">
+        <div class="ac-top"><span class="ac-cat licensing">Licensing</span></div>
+        <div class="ac-title">Reassigned Jobs Behaviour — Database Log Analysis</div>
+        <div class="ac-desc">Analysed behaviour of reassigned licensing jobs in the database log table — identifying patterns and anomalies in how jobs were being transferred between analysts.</div>
+        <div class="ac-meta">Audience: CEO · Type: Anomaly Detection</div>
+      </div>
+
+      <div class="analysis-card" data-acat="licensing">
+        <div class="ac-top"><span class="ac-cat licensing">Licensing</span></div>
+        <div class="ac-title">Jobs Assigned Before Analyst Joining Date</div>
+        <div class="ac-desc">Anomaly detection analysis identifying licensing jobs that were incorrectly assigned to analysts before their official joining date — data integrity issue surfaced and reported.</div>
+        <div class="ac-meta">Audience: CEO · Type: Anomaly Detection</div>
+      </div>
+
+      <div class="analysis-card" data-acat="licensing">
+        <div class="ac-top"><span class="ac-cat licensing">Licensing</span></div>
+        <div class="ac-title">Analyst Job Capacity Analysis</div>
+        <div class="ac-desc">Assessed the current capacity of each analyst to handle additional licensing jobs — factoring in active job load to inform hiring and assignment decisions.</div>
+        <div class="ac-meta">Audience: Management · Type: Capacity Planning</div>
+      </div>
+
+      <div class="analysis-card" data-acat="licensing">
+        <div class="ac-top"><span class="ac-cat licensing">Licensing</span></div>
+        <div class="ac-title">Assigned Jobs vs Risky Jobs Analysis</div>
+        <div class="ac-desc">Comparative analysis of total assigned licensing jobs against jobs flagged as at-risk — calculating risk percentage and non-concerning subsets for CEO review.</div>
+        <div class="ac-meta">Audience: CEO</div>
+      </div>
+
+      <div class="analysis-card" data-acat="licensing">
+        <div class="ac-top"><span class="ac-cat licensing">Licensing</span></div>
+        <div class="ac-title">Renewal Initiated Jobs Analysis</div>
+        <div class="ac-desc">Analysis of licensing jobs where renewal was initiated — tracking renewal rates, timelines, and revenue impact across the analyst team.</div>
+        <div class="ac-meta">Audience: Manager</div>
+      </div>
+
+      <div class="analysis-card" data-acat="licensing">
+        <div class="ac-top"><span class="ac-cat licensing">Licensing</span></div>
+        <div class="ac-title">Active Tasks & Active Jobs Analysis</div>
+        <div class="ac-desc">Analysis of currently active tasks and active licensing jobs across all analysts — providing management with a real-time operational snapshot.</div>
+        <div class="ac-meta">Audience: Manager</div>
+      </div>
+
+      <div class="analysis-card" data-acat="licensing">
+        <div class="ac-top"><span class="ac-cat licensing">Licensing</span></div>
+        <div class="ac-title">Analyst Active Jobs & Certificate Task Notes</div>
+        <div class="ac-desc">Detailed breakdown of each analyst's active licensing jobs combined with certificate task notes — identifying workload concentration and task acknowledgement gaps.</div>
+        <div class="ac-meta">Audience: Manager</div>
+      </div>
+
+      <div class="analysis-card" data-acat="licensing">
+        <div class="ac-top"><span class="ac-cat licensing">Licensing</span></div>
+        <div class="ac-title">Licensing Granted Jobs by Analyst</div>
+        <div class="ac-desc">Analysis of licensing jobs successfully granted, broken down by individual analyst — surfacing top performers and underperformers for managerial review.</div>
+        <div class="ac-meta">Audience: Managers</div>
+      </div>
+
+      <div class="analysis-card" data-acat="licensing">
+        <div class="ac-top"><span class="ac-cat licensing">Licensing</span></div>
+        <div class="ac-title">Licensing Jobs by Profession</div>
+        <div class="ac-desc">Distribution analysis of licensing jobs segmented by healthcare profession type — identifying which professions drive the most volume and revenue.</div>
+        <div class="ac-meta">Audience: Digital Marketing Manager</div>
+      </div>
+
+      <div class="analysis-card" data-acat="licensing">
+        <div class="ac-top"><span class="ac-cat licensing">Licensing</span></div>
+        <div class="ac-title">Renewal Jobs by Analyst — Initiated & Granted</div>
+        <div class="ac-desc">Individual analyst-level breakdown of renewal jobs — separating renewals initiated vs renewals granted to measure follow-through rate per analyst.</div>
+        <div class="ac-meta">Audience: Manager</div>
+      </div>
+
+      <div class="analysis-card" data-acat="licensing">
+        <div class="ac-top"><span class="ac-cat licensing">Licensing</span></div>
+        <div class="ac-title">Segregated Jobs Data — 2024 Full Year</div>
+        <div class="ac-desc">Extracted and segregated complete licensing jobs data for the 2024 year from the licensing report — providing a clean, categorised historical dataset.</div>
+        <div class="ac-meta">Audience: Management</div>
+      </div>
+
+      <div class="analysis-card" data-acat="licensing">
+        <div class="ac-top"><span class="ac-cat licensing">Licensing</span></div>
+        <div class="ac-title">Licensing Data Flow Accuracy Verification</div>
+        <div class="ac-desc">End-to-end verification that data flowing into licensing reports from the database was accurate and complete — preventing incorrect figures from reaching stakeholders.</div>
+        <div class="ac-meta">Audience: Internal · Type: Data Validation</div>
+      </div>
+
+      <div class="analysis-card" data-acat="licensing">
+        <div class="ac-top"><span class="ac-cat licensing">Licensing</span></div>
+        <div class="ac-title">Business Director's Jobs Datasheet Verification</div>
+        <div class="ac-desc">Reviewed and verified the licensing jobs datasheet updated by the business director against actual database records — confirming or correcting figures before use.</div>
+        <div class="ac-meta">Audience: Business Director · Type: Data Reconciliation</div>
+      </div>
+
+      <div class="analysis-card" data-acat="licensing">
+        <div class="ac-top"><span class="ac-cat licensing">Licensing</span></div>
+        <div class="ac-title">Licensing Renewal Jobs — January Analysis</div>
+        <div class="ac-desc">Dedicated analysis of licensing renewal jobs for January — tracking renewal pipeline health, conversion rates, and analyst-level performance.</div>
+        <div class="ac-meta">Audience: Manager</div>
+      </div>
+
+      <div class="analysis-card" data-acat="licensing">
+        <div class="ac-top"><span class="ac-cat licensing">Licensing</span></div>
+        <div class="ac-title">Clients & Jobs by Source — January</div>
+        <div class="ac-desc">Breakdown of licensing clients and jobs by their originating source for January — identifying highest-converting channels for CEO review.</div>
+        <div class="ac-meta">Audience: CEO</div>
+      </div>
+
+      <!-- ── GOOGLE ADS & MARKETING ── -->
+      <div class="analysis-card" data-acat="marketing">
+        <div class="ac-top"><span class="ac-cat marketing">Marketing</span><span class="ac-impact confirmed">📅 Weekend Campaign Strategy Changed</span></div>
+        <div class="ac-title">Weekend-Only Leads — Full Year 2024</div>
+        <div class="ac-desc">Prepared and analysed leads data received on weekends only for the entire 2024 year — providing patterns and insights to MD that drove changes to the weekend Google Ads campaign strategy.</div>
+        <div class="ac-meta">Audience: MD · Impact: Campaign restructured</div>
+      </div>
+
+      <div class="analysis-card" data-acat="marketing">
+        <div class="ac-top"><span class="ac-cat marketing">Marketing</span></div>
+        <div class="ac-title">Google Ads Leads Analysis — Full Year 2024</div>
+        <div class="ac-desc">Comprehensive analysis of all Google Ads leads generated throughout 2024 — by source, device, geographic region, and conversion to licensing clients.</div>
+        <div class="ac-meta">Audience: Digital Marketing Manager, Director</div>
+      </div>
+
+      <div class="analysis-card" data-acat="marketing">
+        <div class="ac-top"><span class="ac-cat marketing">Marketing</span></div>
+        <div class="ac-title">Leads by Source, Device & Licensing Conversion</div>
+        <div class="ac-desc">Detailed breakdown of Google Ads leads by traffic source and device type, cross-referenced with which leads converted to licensing clients in the USA.</div>
+        <div class="ac-meta">Audience: Digital Marketing Manager, Director</div>
+      </div>
+
+      <div class="analysis-card" data-acat="marketing">
+        <div class="ac-top"><span class="ac-cat marketing">Marketing</span><span class="ac-impact confirmed">✅ Reconciled Against CEO Data</span></div>
+        <div class="ac-title">Google Ads Leads & Conversions Reconciliation</div>
+        <div class="ac-desc">Pulled fresh MySQL data and compared it against the CEO's Google Ads dataset — identified discrepancies and delivered accurate corrected figures influencing a ~$10K/month campaign budget decision.</div>
+        <div class="ac-meta">Audience: CEO · Type: Data Reconciliation</div>
+      </div>
+
+      <div class="analysis-card" data-acat="marketing">
+        <div class="ac-top"><span class="ac-cat marketing">Marketing</span></div>
+        <div class="ac-title">Google Ads — Performance Ratios Analysis</div>
+        <div class="ac-desc">Analysis of key Google Ads performance ratios — CTR, conversion rate, impression share, and cost ratios — delivered to CEO for campaign efficiency assessment.</div>
+        <div class="ac-meta">Audience: CEO</div>
+      </div>
+
+      <div class="analysis-card" data-acat="marketing">
+        <div class="ac-top"><span class="ac-cat marketing">Marketing</span></div>
+        <div class="ac-title">Jobs via Google Ads — January Analysis</div>
+        <div class="ac-desc">Analysis of licensing jobs that originated through Google Ads in January — tracking lead-to-job conversion pipeline and cost efficiency by campaign.</div>
+        <div class="ac-meta">Audience: CEO</div>
+      </div>
+
+      <div class="analysis-card" data-acat="marketing">
+        <div class="ac-top"><span class="ac-cat marketing">Marketing</span></div>
+        <div class="ac-title">Spend, Cost Per Lead & Cost Per Job Analysis</div>
+        <div class="ac-desc">Analysis of total Google Ads spend against cost per lead and cost per job metrics — providing MD with efficiency benchmarks for budget optimisation.</div>
+        <div class="ac-meta">Audience: MD</div>
+      </div>
+
+      <div class="analysis-card" data-acat="marketing">
+        <div class="ac-top"><span class="ac-cat marketing">Marketing</span></div>
+        <div class="ac-title">Average Cost Per Client — Google Ads</div>
+        <div class="ac-desc">Calculated the average cost per acquired licensing client through Google Ads — a critical efficiency metric for assessing return on ad spend.</div>
+        <div class="ac-meta">Audience: CEO, MD</div>
+      </div>
+
+      <div class="analysis-card" data-acat="marketing">
+        <div class="ac-top"><span class="ac-cat marketing">Marketing</span></div>
+        <div class="ac-title">Top 10 States & Top 10 Cities — Google Ads Leads</div>
+        <div class="ac-desc">Geographic analysis of Google Ads leads performance — identifying the top 10 US states and top 10 cities generating the most leads for precision targeting.</div>
+        <div class="ac-meta">Audience: Digital Marketing Manager · Type: Geographic Analysis</div>
+      </div>
+
+      <div class="analysis-card" data-acat="marketing">
+        <div class="ac-top"><span class="ac-cat marketing">Marketing</span></div>
+        <div class="ac-title">Licensing Jobs & Conversions via Google Ads</div>
+        <div class="ac-desc">End-to-end analysis of licensing jobs attributed to Google Ads campaigns — tracking the full conversion funnel from lead to granted license.</div>
+        <div class="ac-meta">Audience: Digital Marketing Manager</div>
+      </div>
+
+      <div class="analysis-card" data-acat="marketing">
+        <div class="ac-top"><span class="ac-cat marketing">Marketing</span></div>
+        <div class="ac-title">December & January Sales by Source</div>
+        <div class="ac-desc">Month-on-month comparison of sales broken down by originating source for December and January — identifying seasonal source performance shifts.</div>
+        <div class="ac-meta">Audience: CEO</div>
+      </div>
+
+      <div class="analysis-card" data-acat="marketing">
+        <div class="ac-top"><span class="ac-cat marketing">Marketing</span><span class="ac-impact confirmed">🎯 New Campaigns Set Up</span></div>
+        <div class="ac-title">GA4 Traffic Insights for New Campaign Setup</div>
+        <div class="ac-desc">Collaborated with incoming Digital Marketing Manager — sharing Google Analytics 4 traffic insights and audience behaviour data that directly informed the setup of new Google Ads campaigns.</div>
+        <div class="ac-meta">Audience: Digital Marketing Manager · Impact: New campaigns launched</div>
+      </div>
+
+      <div class="analysis-card" data-acat="marketing">
+        <div class="ac-top"><span class="ac-cat marketing">Marketing</span></div>
+        <div class="ac-title">Keyword Analysis for Quora Content Strategy</div>
+        <div class="ac-desc">Traffic and keyword analysis shared with the content production team to guide Quora post strategy for organic reach — identifying high-potential topics and search terms.</div>
+        <div class="ac-meta">Audience: Content Team</div>
+      </div>
+
+      <div class="analysis-card" data-acat="marketing">
+        <div class="ac-top"><span class="ac-cat marketing">Marketing</span></div>
+        <div class="ac-title">USA-Only Email Registration Data — Connect Site</div>
+        <div class="ac-desc">Extracted, cleaned, and prepared email registration data from the Connect-Registrations site filtered to USA-only contacts — shared with digital marketing for targeted campaign use.</div>
+        <div class="ac-meta">Audience: Digital Marketing Manager</div>
+      </div>
+
+      <div class="analysis-card" data-acat="marketing">
+        <div class="ac-top"><span class="ac-cat marketing">Marketing</span></div>
+        <div class="ac-title">Licensing Revenue & Leads Data for Marketing</div>
+        <div class="ac-desc">Combined licensing revenue and leads data package shared with digital marketing manager — enabling joint analysis of ad spend effectiveness against actual licensing revenue.</div>
+        <div class="ac-meta">Audience: Digital Marketing Manager</div>
+      </div>
+
+      <!-- ── PLATFORM & TRAFFIC ── -->
+      <div class="analysis-card" data-acat="platform">
+        <div class="ac-top"><span class="ac-cat platform">Platform</span><span class="ac-impact confirmed">🎨 Homepage Redesigned</span></div>
+        <div class="ac-title">Landing Page Data Pack — 8 Metrics for UI/UX Team</div>
+        <div class="ac-desc">Fetched and delivered 8 key business metrics to the UI/UX team for the company's homepage redesign: website sessions, active app users, simulations completed, CME credits awarded, eSign signatures, vault credentials, app downloads, and course completions.</div>
+        <div class="ac-meta">Audience: UI/UX Team · Impact: Homepage redesign informed</div>
+      </div>
+
+      <div class="analysis-card" data-acat="platform">
+        <div class="ac-top"><span class="ac-cat platform">Platform</span></div>
+        <div class="ac-title">Medtigo.com & Medtigo Store Daily Users Analysis</div>
+        <div class="ac-desc">Analysis of daily active user counts across both medtigo.com and the Medtigo Store — comparing traffic patterns and user engagement between the two properties.</div>
+        <div class="ac-meta">Audience: Management</div>
+      </div>
+
+      <div class="analysis-card" data-acat="platform">
+        <div class="ac-top"><span class="ac-cat platform">Platform</span><span class="ac-impact confirmed">🎯 Targeting Strategy Updated</span></div>
+        <div class="ac-title">Platform User Registration Analysis</div>
+        <div class="ac-desc">Analysed registration data of users on the Medtigo platform — identifying high-value user segments by behaviour and profile. Business used this to decide which users to target for future revenue growth.</div>
+        <div class="ac-meta">Audience: Management · Impact: Targeting strategy updated</div>
+      </div>
+
+      <div class="analysis-card" data-acat="platform">
+        <div class="ac-top"><span class="ac-cat platform">Platform</span></div>
+        <div class="ac-title">Country-wise Course Data Analysis</div>
+        <div class="ac-desc">Geographic analysis of course purchases and completions by country — identifying international demand patterns and highest-value markets for course content.</div>
+        <div class="ac-meta">Audience: Management · Type: Geographic Analysis</div>
+      </div>
+
+      <div class="analysis-card" data-acat="platform">
+        <div class="ac-top"><span class="ac-cat platform">Platform</span></div>
+        <div class="ac-title">AI Plagiarism Score Analysis — SEO Tool Comparison</div>
+        <div class="ac-desc">Prepared visual insights comparing AI plagiarism and originality scores generated by multiple tools for the same content — helping SEO team standardise their content quality evaluation process.</div>
+        <div class="ac-meta">Audience: SEO Team · Tool: Looker Studio</div>
+      </div>
+
+      <div class="analysis-card" data-acat="platform">
+        <div class="ac-top"><span class="ac-cat platform">Platform</span></div>
+        <div class="ac-title">Website Traffic vs Revenue — 2024</div>
+        <div class="ac-desc">Cross-analysis of 2024 website traffic data against revenue generated — surfacing conversion rates, traffic quality insights, and channel efficiency for leadership.</div>
+        <div class="ac-meta">Audience: CEO, MD</div>
+      </div>
+
+      <div class="analysis-card" data-acat="platform">
+        <div class="ac-top"><span class="ac-cat platform">Platform</span></div>
+        <div class="ac-title">Sales Agent Lead Conversion Analysis</div>
+        <div class="ac-desc">Analysed which sales agents worked on leads received in the admin panel and which ones successfully converted them — identifying high and low performing agents.</div>
+        <div class="ac-meta">Audience: Manager · Type: Sales Analytics</div>
+      </div>
+
+      <!-- ── DATA QUALITY ── -->
+      <div class="analysis-card" data-acat="quality">
+        <div class="ac-top"><span class="ac-cat quality">Data Quality</span><span class="ac-impact confirmed">🐛 Production Bug Fixed</span></div>
+        <div class="ac-title">Timezone Inconsistency & Duplicate Records Bug</div>
+        <div class="ac-desc">Identified a critical timezone inconsistency and duplicate-record glitch in the company's main admin panel through leads data analysis. Records appeared twice and timezone mismatch was causing incorrect leads counts and purchase calculations across all downstream reports. Escalated to development team and resolved.</div>
+        <div class="ac-meta">Audience: Dev Team · Type: Anomaly Detection · Impact: All downstream reports fixed</div>
+      </div>
+
+      <div class="analysis-card" data-acat="quality">
+        <div class="ac-top"><span class="ac-cat quality">Data Quality</span></div>
+        <div class="ac-title">All Reports Connectivity & Accuracy Audit</div>
+        <div class="ac-desc">Verified connectivity, data accuracy, and calculation integrity across all Looker Studio and Power BI reports — proactively resolving errors before they reached stakeholders.</div>
+        <div class="ac-meta">Audience: Internal · Type: Data Governance</div>
+      </div>
+
+      <div class="analysis-card" data-acat="quality">
+        <div class="ac-top"><span class="ac-cat quality">Data Quality</span></div>
+        <div class="ac-title">Databricks Scripts Accuracy Review</div>
+        <div class="ac-desc">Reviewed and tested the complete Databricks scripts for Acknowledged and Open Tasks reports across various scenarios — identified and corrected logic errors to ensure calculation accuracy.</div>
+        <div class="ac-meta">Audience: Internal · Type: Data Validation</div>
+      </div>
+
+      <div class="analysis-card" data-acat="quality">
+        <div class="ac-top"><span class="ac-cat quality">Data Quality</span></div>
+        <div class="ac-title">Complete Databricks Codebase Accuracy Analysis</div>
+        <div class="ac-desc">Comprehensive audit of all Databricks scripts across all reports — reviewed transformation logic, edge case handling, and output accuracy to ensure data integrity end-to-end.</div>
+        <div class="ac-meta">Audience: Internal · Type: Data Governance</div>
+      </div>
+
+      <div class="analysis-card" data-acat="quality">
+        <div class="ac-top"><span class="ac-cat quality">Data Quality</span></div>
+        <div class="ac-title">Multiple Datasets Cleaned & Delivered</div>
+        <div class="ac-desc">Cleaned multiple raw datasets across different business functions — handling missing values, duplicates, formatting issues, and inconsistencies — and delivered clean data to business teams as per requirements.</div>
+        <div class="ac-meta">Audience: Various Teams · Type: Data Cleaning & Wrangling</div>
+      </div>
+
+      <div class="analysis-card" data-acat="quality">
+        <div class="ac-top"><span class="ac-cat quality">Data Quality</span></div>
+        <div class="ac-title">New Scripts Testing — Course Completion & Performance</div>
+        <div class="ac-desc">Tested new Databricks scripts for the Course Completion Report and Performance Report — validated outputs against expected values before publishing live to Power BI.</div>
+        <div class="ac-meta">Audience: Internal · Type: QA & Testing</div>
+      </div>
+
+      <!-- ── SALES & WORKFORCE ── -->
+      <div class="analysis-card" data-acat="sales">
+        <div class="ac-top"><span class="ac-cat sales">Sales & Workforce</span></div>
+        <div class="ac-title">Contract Status Analysis — Zoho CRM Clients</div>
+        <div class="ac-desc">Extracted and analysed contract status of all clients from Zoho CRM — categorising by active, expired, and at-risk contracts and sharing summary with CEO for client relationship management.</div>
+        <div class="ac-meta">Audience: CEO · Tool: Zoho CRM</div>
+      </div>
+
+      <div class="analysis-card" data-acat="sales">
+        <div class="ac-top"><span class="ac-cat sales">Sales & Workforce</span></div>
+        <div class="ac-title">Clients & Jobs by Source — Monthly Analysis</div>
+        <div class="ac-desc">Monthly breakdown of licensing clients and jobs by originating source — tracking which channels (organic, paid, referral) drive the most client volume over time.</div>
+        <div class="ac-meta">Audience: CEO</div>
+      </div>
+
+      <div class="analysis-card" data-acat="sales">
+        <div class="ac-top"><span class="ac-cat sales">Sales & Workforce</span></div>
+        <div class="ac-title">Sales Agent Conversion Analysis — Admin Panel Leads</div>
+        <div class="ac-desc">Analysis of sales agents handling leads in the company admin panel — tracking which agents worked on leads and which successfully converted them to clients.</div>
+        <div class="ac-meta">Audience: Manager · Type: Sales Analytics</div>
+      </div>
+
+      <div class="analysis-card" data-acat="sales">
+        <div class="ac-top"><span class="ac-cat sales">Sales & Workforce</span></div>
+        <div class="ac-title">Analyst Capacity Planning Analysis</div>
+        <div class="ac-desc">Assessed current job-handling capacity of the analyst team to determine how many additional licensing jobs each analyst can realistically take on — informing assignment and hiring decisions.</div>
+        <div class="ac-meta">Audience: Management · Type: Capacity Planning & Workforce Analytics</div>
+      </div>
+
+      <div class="analysis-card" data-acat="sales">
+        <div class="ac-top"><span class="ac-cat sales">Sales & Workforce</span></div>
+        <div class="ac-title">Assigned Jobs per Analyst — Monthly Breakdown</div>
+        <div class="ac-desc">Month-wise breakdown of licensing jobs assigned to each analyst — identifying workload distribution patterns and months with unusual spikes or drops per analyst.</div>
+        <div class="ac-meta">Audience: Managers</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── REPORTS ─────────────────────────────────────────────────────────────────── -->
+<section id="reports">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag">Portfolio of Work</div>
+      <h2 class="section-title">Reports & Dashboards</h2>
+      <p class="section-subtitle">19 live dashboards and reports built, owned, and maintained — delivered to C-suite on daily and weekly cadences.</p>
+    </div>
+    <div class="reports-filter reveal">
+      <button class="filter-btn active" data-filter="all">All (19)</button>
+      <button class="filter-btn" data-filter="services">Services</button>
+      <button class="filter-btn" data-filter="content">Content</button>
+      <button class="filter-btn" data-filter="platform">Platform</button>
+      <button class="filter-btn" data-filter="staffing">Staffing</button>
+      <button class="filter-btn" data-filter="corporate">Corporate</button>
+    </div>
+    <div class="reports-grid reveal" id="reports-grid">
+
+      <div class="report-card" data-cat="content">
+        <div class="report-top"><span class="report-category">Content</span><span class="report-freq">Daily / Weekly</span></div>
+        <div class="report-name">Content | Revenue (Daily & Weekly P&L)</div>
+        <div class="report-tools"><span class="report-tool">Power BI</span><span class="report-tool">Databricks</span><span class="report-tool">MySQL → S3</span></div>
+        <div class="report-audience">Audience: <strong>CEO, MD</strong> · Fully Automated Pipeline</div>
+      </div>
+
+      <div class="report-card" data-cat="services">
+        <div class="report-top"><span class="report-category">Services</span><span class="report-freq">Weekly</span></div>
+        <div class="report-name">Licensing — Consolidated Revenue</div>
+        <div class="report-tools"><span class="report-tool">Power BI</span></div>
+        <div class="report-audience">Audience: <strong>CEO, Director</strong> · Most critical report in org</div>
+      </div>
+
+      <div class="report-card" data-cat="services">
+        <div class="report-top"><span class="report-category">Services</span><span class="report-freq">Weekly</span></div>
+        <div class="report-name">Licensing — Team Performance</div>
+        <div class="report-tools"><span class="report-tool">Power BI</span><span class="report-tool">Databricks</span></div>
+        <div class="report-audience">Audience: <strong>MD, Managers</strong> · 30 Analysts Tracked</div>
+      </div>
+
+      <div class="report-card" data-cat="services">
+        <div class="report-top"><span class="report-category">Services</span><span class="report-freq">Weekly</span></div>
+        <div class="report-name">Licensing — Jobs at Risk</div>
+        <div class="report-tools"><span class="report-tool">Power BI</span><span class="report-tool">PySpark</span></div>
+        <div class="report-audience">Audience: <strong>CEO, Managers</strong> · 250–300 jobs/month monitored</div>
+      </div>
+
+      <div class="report-card" data-cat="services">
+        <div class="report-top"><span class="report-category">Services</span><span class="report-freq">Daily / Weekly</span></div>
+        <div class="report-name">Licensing — Google Ad Performance</div>
+        <div class="report-tools"><span class="report-tool">Looker Studio</span><span class="report-tool">Google Ads</span><span class="report-tool">Sheets</span></div>
+        <div class="report-audience">Audience: <strong>MD, Digital Marketing Manager</strong></div>
+      </div>
+
+      <div class="report-card" data-cat="services">
+        <div class="report-top"><span class="report-category">Services</span><span class="report-freq">Bi-weekly</span></div>
+        <div class="report-name">Licensing — Individual Analyst Metrics</div>
+        <div class="report-tools"><span class="report-tool">Power BI</span><span class="report-tool">Databricks</span></div>
+        <div class="report-audience">Audience: <strong>Each of 30 Analysts</strong> · Personalised reports</div>
+      </div>
+
+      <div class="report-card" data-cat="services">
+        <div class="report-top"><span class="report-category">Services</span><span class="report-freq">Daily</span></div>
+        <div class="report-name">Licensing — Daily Tracking</div>
+        <div class="report-tools"><span class="report-tool">Databricks</span><span class="report-tool">Excel</span></div>
+        <div class="report-audience">Audience: <strong>Manager</strong> · Renewal & revenue tracking</div>
+      </div>
+
+      <div class="report-card" data-cat="services">
+        <div class="report-top"><span class="report-category">Services</span><span class="report-freq">Daily</span></div>
+        <div class="report-name">Licensing — Overdue Tasks Report</div>
+        <div class="report-tools"><span class="report-tool">Databricks</span><span class="report-tool">Excel</span></div>
+        <div class="report-audience">Audience: <strong>Manager</strong> · Task status bifurcation</div>
+      </div>
+
+      <div class="report-card" data-cat="content">
+        <div class="report-top"><span class="report-category">Content</span><span class="report-freq">Weekly</span></div>
+        <div class="report-name">User Performance & Course Completion</div>
+        <div class="report-tools"><span class="report-tool">Power BI</span><span class="report-tool">Databricks</span></div>
+        <div class="report-audience">Audience: <strong>CEO, MD</strong> · Fully Automated Pipeline</div>
+      </div>
+
+      <div class="report-card" data-cat="content">
+        <div class="report-top"><span class="report-category">Content</span><span class="report-freq">Weekly</span></div>
+        <div class="report-name">Content | Production Report</div>
+        <div class="report-tools"><span class="report-tool">Looker Studio</span><span class="report-tool">Excel</span><span class="report-tool">Search Console</span></div>
+        <div class="report-audience">Audience: <strong>Content Team, MD</strong></div>
+      </div>
+
+      <div class="report-card" data-cat="content">
+        <div class="report-top"><span class="report-category">Content</span><span class="report-freq">Daily</span></div>
+        <div class="report-name">Consolidated Scorecard</div>
+        <div class="report-tools"><span class="report-tool">Power BI</span><span class="report-tool">Live MySQL DB</span></div>
+        <div class="report-audience">Audience: <strong>CEO, Director</strong> · Real-time auto-refresh</div>
+      </div>
+
+      <div class="report-card" data-cat="content">
+        <div class="report-top"><span class="report-category">Content</span><span class="report-freq">Weekly</span></div>
+        <div class="report-name">Organic Traffic Report</div>
+        <div class="report-tools"><span class="report-tool">Looker Studio</span><span class="report-tool">GA4</span><span class="report-tool">Search Console</span></div>
+        <div class="report-audience">Audience: <strong>SEO Team, Digital Marketing Manager</strong></div>
+      </div>
+
+      <div class="report-card" data-cat="staffing">
+        <div class="report-top"><span class="report-category">Staffing</span><span class="report-freq">Weekly</span></div>
+        <div class="report-name">Provider Pipeline Report</div>
+        <div class="report-tools"><span class="report-tool">Zoho CRM</span><span class="report-tool">Looker Studio</span><span class="report-tool">Sheets</span></div>
+        <div class="report-audience">Audience: <strong>CEO, Director</strong> · ~$10M USD staffing business</div>
+      </div>
+
+      <div class="report-card" data-cat="platform">
+        <div class="report-top"><span class="report-category">Platform</span><span class="report-freq">Monthly</span></div>
+        <div class="report-name">Page Speed Insight Report</div>
+        <div class="report-tools"><span class="report-tool">Excel</span><span class="report-tool">Looker Studio</span><span class="report-tool">GTmetrix</span></div>
+        <div class="report-audience">Audience: <strong>CEO, QA Team</strong> · All org web properties</div>
+      </div>
+
+      <div class="report-card" data-cat="platform">
+        <div class="report-top"><span class="report-category">Platform</span><span class="report-freq">Weekly</span></div>
+        <div class="report-name">Location-wise Checkout Speed</div>
+        <div class="report-tools"><span class="report-tool">Looker Studio</span></div>
+        <div class="report-audience">Audience: <strong>QA Team</strong> · USA, India, Dubai via VPN</div>
+      </div>
+
+      <div class="report-card" data-cat="platform">
+        <div class="report-top"><span class="report-category">Platform</span><span class="report-freq">Weekly</span></div>
+        <div class="report-name">Website Testing & Issue Report</div>
+        <div class="report-tools"><span class="report-tool">Power BI</span></div>
+        <div class="report-audience">Audience: <strong>CEO, QA Team</strong></div>
+      </div>
+
+      <div class="report-card" data-cat="platform">
+        <div class="report-top"><span class="report-category">Platform</span><span class="report-freq">Weekly</span></div>
+        <div class="report-name">Native App Enhancements Report</div>
+        <div class="report-tools"><span class="report-tool">Power BI</span></div>
+        <div class="report-audience">Audience: <strong>App Dev Team, MD</strong></div>
+      </div>
+
+      <div class="report-card" data-cat="corporate">
+        <div class="report-top"><span class="report-category">Corporate</span><span class="report-freq">Daily</span></div>
+        <div class="report-name">Updates & Incident Tracker</div>
+        <div class="report-tools"><span class="report-tool">Excel</span></div>
+        <div class="report-audience">Audience: <strong>CEO</strong> · WordPress issues & QA tasks</div>
+      </div>
+
+      <div class="report-card" data-cat="services">
+        <div class="report-top"><span class="report-category">Services</span><span class="report-freq">Ad-hoc</span></div>
+        <div class="report-name">Leads × Licensing Revenue × Traffic</div>
+        <div class="report-tools"><span class="report-tool">Power BI</span></div>
+        <div class="report-audience">Audience: <strong>CEO</strong> · Cross-domain insights</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── ACHIEVEMENTS ─────────────────────────────────────────────────────────── -->
+<section id="achievements">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag">Impact</div>
+      <h2 class="section-title">Key Achievements</h2>
+      <p class="section-subtitle">Measurable outcomes delivered across 2 years of data-driven work.</p>
+    </div>
+    <div class="achievements-grid reveal">
+      <div class="achievement-card">
+        <div class="achievement-icon">🚀</div>
+        <div class="achievement-num">5</div>
+        <div class="achievement-label">Fully automated ETL pipelines built<br>MySQL → S3 → Databricks → Power BI, eliminating all manual data preparation</div>
+      </div>
+      <div class="achievement-card">
+        <div class="achievement-icon">📊</div>
+        <div class="achievement-num">19+</div>
+        <div class="achievement-label">Dashboards owned end-to-end, delivered to 7–10 stakeholders per report including CEO and MD</div>
+      </div>
+      <div class="achievement-card">
+        <div class="achievement-icon">💰</div>
+        <div class="achievement-num">$1M+</div>
+        <div class="achievement-label">USD annual licensing & course revenue operation supported through data analysis and reporting</div>
+      </div>
+      <div class="achievement-card">
+        <div class="achievement-icon">🔍</div>
+        <div class="achievement-num">0</div>
+        <div class="achievement-label">Reporting downtime across 2 Data Engineer handovers — complete KT delivered both times</div>
+      </div>
+      <div class="achievement-card">
+        <div class="achievement-icon">⚡</div>
+        <div class="achievement-num">$10K</div>
+        <div class="achievement-label">USD/month Google Ads spend analysed and reconciled against live MySQL data for CEO decision-making</div>
+      </div>
+      <div class="achievement-card">
+        <div class="achievement-icon">🐛</div>
+        <div class="achievement-num">1</div>
+        <div class="achievement-label">Critical production database bug caught through anomaly detection — timezone inconsistency affecting all downstream reports</div>
+      </div>
+      <div class="achievement-card">
+        <div class="achievement-icon">👥</div>
+        <div class="achievement-num">30</div>
+        <div class="achievement-label">Licensing analysts individually tracked with bi-weekly personalised performance reports</div>
+      </div>
+      <div class="achievement-card">
+        <div class="achievement-icon">📋</div>
+        <div class="achievement-num">250+</div>
+        <div class="achievement-label">Licensing jobs monitored monthly using custom PySpark SLA logic across three risk thresholds</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CERTIFICATIONS ─────────────────────────────────────────────────────────── -->
+<section id="certifications">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag">Credentials</div>
+      <h2 class="section-title">Education & Certifications</h2>
+      <p class="section-subtitle">Formal education complemented by industry-recognised certification.</p>
+    </div>
+    <div class="reveal">
+      <div class="cert-card">
+        <div class="cert-logo" style="background:linear-gradient(135deg,#4285F4,#34A853)">🎓</div>
+        <div class="cert-info">
+          <div class="cert-name">Google Data Analytics Professional Certificate</div>
+          <div class="cert-issuer">Google · Coursera</div>
+          <span class="cert-badge">✓ Certified</span>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-logo" style="background:linear-gradient(135deg,#1F4E79,#2E75B6)">🏛️</div>
+        <div class="cert-info">
+          <div class="cert-name">Bachelor of Engineering (B.E.)</div>
+          <div class="cert-issuer">JSPM Narhe Technical Campus, Pune</div>
+          <span class="cert-badge">✓ Completed</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ─────────────────────────────────────────────────────────────────── -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div class="contact-text reveal">
+        <div class="section-tag">Let's Connect</div>
+        <h2 class="section-title">Get In Touch</h2>
+        <p class="section-subtitle">Open to new opportunities in data analytics, BI, and data engineering roles. Let's talk.</p>
+        <div class="contact-links">
+          <a href="mailto:tanmayjoshi14@gmail.com" class="contact-link">
+            <div class="contact-link-icon">✉️</div>
+            <div class="contact-link-info">
+              <strong>Email</strong>
+              <span>tanmayjoshi14@gmail.com</span>
+            </div>
+          </a>
+          <a href="https://in.linkedin.com/in/tanmayjoshi16" target="_blank" class="contact-link">
+            <div class="contact-link-icon">💼</div>
+            <div class="contact-link-info">
+              <strong>LinkedIn</strong>
+              <span>linkedin.com/in/tanmayjoshi16</span>
+            </div>
+          </a>
+          <a href="tel:+917588851508" class="contact-link">
+            <div class="contact-link-icon">📱</div>
+            <div class="contact-link-info">
+              <strong>Phone</strong>
+              <span>+91 75888 51508</span>
+            </div>
+          </a>
+          <div class="contact-link" style="cursor:default">
+            <div class="contact-link-icon">📍</div>
+            <div class="contact-link-info">
+              <strong>Location</strong>
+              <span>Pune, Maharashtra, India</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-visual reveal">
+        <div class="cv-big">Open to<br>Work.</div>
+        <div class="cv-sub">Looking for Data Analyst, Senior Data Analyst, BI Developer, or Data Engineer roles where I can build real impact.</div>
+        <a href="mailto:tanmayjoshi14@gmail.com" class="cv-btn">
+          ✉ Send Me a Message
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────────────────────────────── -->
+<footer>
+  <p>Designed & built by <strong>Tanmay Vinod Joshi</strong> · Data Analyst · Pune, India</p>
+</footer>
+
+<!-- ── SCRIPTS ─────────────────────────────────────────────────────────────────── -->
+<script>
+// ── Hamburger menu
+const hamburger = document.getElementById('hamburger');
+const navLinks  = document.getElementById('nav-links');
+hamburger.addEventListener('click',()=>{
+  hamburger.classList.toggle('open');
+  navLinks.classList.toggle('open');
+});
+// Close on link click
+navLinks.querySelectorAll('a').forEach(a=>{
+  a.addEventListener('click',()=>{
+    hamburger.classList.remove('open');
+    navLinks.classList.remove('open');
+  });
+});
+
+// ── Nav scroll effect
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll',()=>{
+  navbar.classList.toggle('scrolled', window.scrollY > 30);
+});
+
+// ── Typing animation
+const phrases = [
+  'ETL Pipeline Automation',
+  'Power BI Dashboards',
+  'Databricks & PySpark',
+  'Business Intelligence',
+  'Data Reconciliation',
+  'Healthcare IT Analytics'
+];
+let phraseIdx=0, charIdx=0, deleting=false;
+const typingEl = document.getElementById('typing-text');
+function type(){
+  const phrase = phrases[phraseIdx];
+  if(!deleting){
+    typingEl.textContent = phrase.slice(0,++charIdx);
+    if(charIdx===phrase.length){ deleting=true; setTimeout(type,1800); return; }
+  } else {
+    typingEl.textContent = phrase.slice(0,--charIdx);
+    if(charIdx===0){ deleting=false; phraseIdx=(phraseIdx+1)%phrases.length; }
+  }
+  setTimeout(type, deleting ? 45 : 80);
+}
+setTimeout(type, 1200);
+
+// ── Scroll reveal
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+},{threshold:0, rootMargin:'0px 0px -40px 0px'});
+revealEls.forEach(el=>observer.observe(el));
+
+// ── Skill bar animation
+const barObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.skill-bar-fill').forEach(fill=>{
+        fill.style.width = fill.dataset.width+'%';
+      });
+    }
+  });
+},{threshold:0.3});
+document.querySelectorAll('.skill-bars').forEach(el=>barObserver.observe(el));
+
+// ── Analysis filter
+const aFilterBtns = document.querySelectorAll('[data-afilter]');
+const insightsGrid = document.getElementById('analysis-grid');
+const analysisCards = insightsGrid ? insightsGrid.querySelectorAll('.analysis-card') : [];
+aFilterBtns.forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    aFilterBtns.forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.afilter;
+    analysisCards.forEach(card=>{
+      if(filter==='all' || card.dataset.acat===filter){
+        card.classList.remove('hidden');
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+  });
+});
+
+// ── Reports filter
+const filterBtns = document.querySelectorAll('.filter-btn');
+const reportCards = document.querySelectorAll('.report-card');
+filterBtns.forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    filterBtns.forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    reportCards.forEach(card=>{
+      if(filter==='all' || card.dataset.cat===filter){
+        card.classList.remove('hidden');
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>
